@@ -1,6 +1,6 @@
 ---
 name: check-a-package
-description: Use before you add, install, upgrade, or start using an npm package in code, including one already in package.json that this code did not use before, and when asked if a package or version is safe.
+description: Use when about to add, install, upgrade, or start using an npm package in code, including one already in package.json that this code did not use before, or when asked if a package or version is safe.
 ---
 
 # Check a package

@@ -8,12 +8,13 @@ Threat Unknown checks source code, infrastructure definitions, and dependencies.
 
 Your agent reads these when they apply:
 
-- `threat-unknown-safety`: the rules for every Threat Unknown call.
+- `threat-unknown-safety`: the rules for every Threat Unknown call, and the steps to write a new rule.
 - `check-your-changes`: check what you changed before you say the work is done.
 - `before-you-commit-push-or-deploy`: check your changes before a commit, a push, a pull request or a deploy.
 - `scan-a-repository`: scan the branch you pushed before the pull request.
+- `before-you-merge`: wait for the Threat Unknown security check on a pull request before you merge it, fix what it finds, and ask before you mark a false positive.
 - `check-a-package`: check an npm package before you add, upgrade or start using it.
-- `triage-findings`: sort findings into real problems, accepted risks and gaps.
+- `triage-findings`: sort findings into real problems, accepted risks and gaps, and choose a repository's policies.
 - `fix-a-finding`: ask Threat Unknown to open a fix, or make the fix yourself from our suggested fix.
 - `pen-test-status`: follow a penetration test, read its report, or stop it.
 - `threat-model-a-feature`: write a feature's threat model and keep it current, and ask for a risk to be accepted through a pull request.
@@ -122,14 +123,6 @@ Add `https://mcp.threatunknown.com/v1/mcp` in your agent's server settings and s
 **Open a new chat or session** after you sign in. Ask your agent:
 
 > list my Threat Unknown findings
-
-The plugin includes five skills.
-
-- [Work safely with Threat Unknown](skills/threat-unknown-safety/SKILL.md)
-- [Triage findings](skills/triage-findings/SKILL.md)
-- [Scan a repository](skills/scan-a-repository/SKILL.md)
-- [Check a package](skills/check-a-package/SKILL.md)
-- [Threat-model a feature](skills/threat-model-a-feature/SKILL.md)
 
 ## License
 
