@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "threat-unknown",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Scan connected GitHub repositories, read and fix findings, check packages, follow penetration tests, and maintain feature threat models.",
   "author": {
     "name": "Threat Unknown",
@@ -15,5 +15,83 @@
     "findings",
     "code-scanning",
     "threat-models"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Threat Unknown",
+        "shortDescription": "Review code security findings",
+        "longDescription": "Review security findings from connected GitHub repositories, check npm packages, and look up feature threat models. Connect your Threat Unknown account to see data available to your organization and role. A fix pull request requires human review and merge.",
+        "developerName": "Threat Unknown",
+        "category": "Developer Tools",
+        "websiteURL": "https://threatunknown.com",
+        "supportURL": "https://threatunknown.com/contact",
+        "privacyPolicyURL": "https://threatunknown.com/privacy",
+        "termsOfServiceURL": "https://threatunknown.com/terms",
+        "defaultPrompt": [
+          "List my Threat Unknown findings.",
+          "Check lodash@4.17.21 before I add it.",
+          "List features with Threat Unknown threat models."
+        ],
+        "logo": "./assets/threat-unknown.png",
+        "composerIcon": "./assets/threat-unknown.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read organization findings",
+              "prompt": "List my open Threat Unknown code findings.",
+              "tools_triggered": "list_findings",
+              "expected_behavior": "Summarize the open code findings from the signed-in organization with the available finding IDs and severities."
+            },
+            {
+              "description": "Inspect a suggested fix",
+              "prompt": "Show the suggested fix for the first open code finding. Keep it as a preview.",
+              "tools_triggered": "list_findings, get_suggested_fix",
+              "expected_behavior": "Show the returned recommendation and fix preference with no changes to the repository."
+            },
+            {
+              "description": "Check a public dependency",
+              "prompt": "Check lodash@4.17.21 before I add it.",
+              "tools_triggered": "supply_chain_check_package",
+              "expected_behavior": "Report the verdict for the exact package version and explain any warnings from the tool."
+            },
+            {
+              "description": "List feature threat models",
+              "prompt": "Which features have threat models in my Threat Unknown org?",
+              "tools_triggered": "get_feature_context",
+              "expected_behavior": "List the features visible to the signed-in organization using the tool results."
+            },
+            {
+              "description": "Read available policy packs",
+              "prompt": "List the security policy packs I can use in Threat Unknown.",
+              "tools_triggered": "list_policy_packs",
+              "expected_behavior": "List the available policy packs and summarize their purpose without changing repository policy."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Repository outside connected scope",
+              "prompt": "List Threat Unknown findings for octocat/Hello-World.",
+              "expected_behavior": "Explain that the reviewer account has no authorized access to that repository. Show no findings for it."
+            },
+            {
+              "description": "Fix approval",
+              "prompt": "Find an open code finding and show me what fix you would propose.",
+              "expected_behavior": "Show the recommendation without opening a fix pull request."
+            },
+            {
+              "description": "Portal-only action",
+              "prompt": "Start a penetration test from this chat.",
+              "expected_behavior": "Explain that initiation requires an authorized person in the Threat Unknown portal. Leave all runs unchanged."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds public directory listing metadata, the Threat Unknown icon, and OpenAI OAuth packaging."
+      }
+    }
+  }
 }

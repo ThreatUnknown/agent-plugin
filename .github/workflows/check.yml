@@ -16,4 +16,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: node .github/scripts/check-plugin.mjs
+      - run: node .github/scripts/build-openai-package.mjs "$RUNNER_TEMP/threat-unknown-openai.zip"
+      - run: unzip -t "$RUNNER_TEMP/threat-unknown-openai.zip"

@@ -124,6 +124,10 @@ Add `https://mcp.threatunknown.com/v1/mcp` in your agent's server settings and s
 
 > list my Threat Unknown findings
 
+## Support and privacy
+
+[Contact Threat Unknown](https://threatunknown.com/contact) for help with installation or your account. See our [privacy policy](https://threatunknown.com/privacy) and [terms of service](https://threatunknown.com/terms).
+
 ## License
 
 [Apache License 2.0](LICENSE). The license does not grant use of the Threat Unknown name or logo.

@@ -2,9 +2,8 @@
 //
 // Four manifests (Claude, Agent Plugins, Gemini CLI, the Claude marketplace) restate the same
 // name, version and server address, and nothing at runtime compares them. The plugin also
-// promises customers it is instruction-only: Markdown and JSON, nothing that runs on their
-// machine. This script holds both. .git and .github are not part of what an agent loads.
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+// promises customers it is instruction-only: Markdown, JSON, and the listing icon. This script holds both. .git and .github are not part of what an agent loads.
+import { readFileSync, readdirSync, lstatSync, statSync, existsSync } from 'node:fs';
 import { join, relative, extname, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +16,7 @@ const INTERNAL_NEEDLES = ['mcp-dev', 'localhost', '127.0.0.1', 'ngrok', 'tryclou
 // An instruction file a coding agent loads on its own from the folder it works in.
 const AUTOLOADED_INSTRUCTIONS = /^(CLAUDE|AGENTS|GEMINI)(\.local)?\.md$/i;
 const NOT_SHIPPED = new Set(['.git', '.github']);
+const LISTING_ICON = 'assets/threat-unknown.png';
 const MANIFESTS = ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.mcp.json', 'plugin.json', 'mcp.json', 'gemini-extension.json'];
 
 const problems = [];
@@ -27,7 +27,12 @@ function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {
     if (dir === ROOT && NOT_SHIPPED.has(entry)) return [];
     const full = join(dir, entry);
-    return statSync(full).isDirectory() ? [full, ...walk(full)] : [full];
+    const entryStat = lstatSync(full);
+    if (entryStat.isSymbolicLink()) {
+      fail(`${relative(ROOT, full)} is a symbolic link`);
+      return [];
+    }
+    return entryStat.isDirectory() ? [full, ...walk(full)] : [full];
   });
 }
 
@@ -68,12 +73,19 @@ if (MANIFESTS.every((rel) => json[rel])) {
     // Sign-in is OAuth in the customer's own agent: a header is a credential or a routing override.
     if (server.headers !== undefined) fail(`${rel} declares headers`);
     if (server.command !== undefined) fail(`${rel} declares a command`);
+    if (server.extensions !== undefined) fail(`${rel} declares vendor-only MCP settings`);
   }
   if (serverNames.size !== 1) fail('the server is named differently between manifests');
 
   const contextFile = json['gemini-extension.json'].contextFileName;
   if (!contextFile || !existsSync(join(ROOT, contextFile))) fail(`gemini-extension.json context file is missing: ${contextFile}`);
   else if (AUTOLOADED_INSTRUCTIONS.test(contextFile)) fail(`gemini-extension.json context file has an auto-loaded name: ${contextFile}`);
+
+  const listing = json['plugin.json'].extensions?.['com.openai']?.interface;
+  if (listing?.logo !== `./${LISTING_ICON}` || listing?.composerIcon !== `./${LISTING_ICON}`) {
+    fail(`OpenAI listing must use ./${LISTING_ICON} for both icon fields`);
+  }
+  if (!existsSync(join(ROOT, LISTING_ICON))) fail(`${LISTING_ICON} is missing`);
 
   for (const rel of MANIFESTS) {
     for (const key of ['hooks', 'commands', 'agents', 'monitors', 'lspServers', 'channels', 'userConfig']) {
@@ -113,8 +125,20 @@ const all = walk(ROOT);
 const files = all.filter((p) => statSync(p).isFile());
 for (const p of files) {
   const rel = relative(ROOT, p);
-  if (!['.md', '.json'].includes(extname(p)) && rel !== 'LICENSE') fail(`${rel} is not Markdown or JSON`);
   if ((statSync(p).mode & 0o111) !== 0) fail(`${rel} is executable`);
+  if (rel === LISTING_ICON) {
+    const png = readFileSync(p);
+    if (png.length < 24 || png.subarray(0, 16).toString('hex') !== '89504e470d0a1a0a0000000d49484452') {
+      fail(`${rel} must be a PNG`);
+    } else {
+      const width = png.readUInt32BE(16);
+      if (width !== png.readUInt32BE(20) || width < 48 || width > 4096 || png.length > 5 * 1024 * 1024) {
+        fail(`${rel} must be square, 48–4096 pixels wide, and at most 5 MiB`);
+      }
+    }
+    continue;
+  }
+  if (!['.md', '.json'].includes(extname(p)) && rel !== 'LICENSE') fail(`${rel} is not Markdown or JSON`);
   if (AUTOLOADED_INSTRUCTIONS.test(basename(p))) fail(`${rel} is an instruction file coding agents load on their own`);
   const text = readFileSync(p, 'utf8');
   for (const needle of INTERNAL_NEEDLES) if (text.toLowerCase().includes(needle)) fail(`${rel} mentions ${needle}`);
