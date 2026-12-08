@@ -85,6 +85,9 @@ if (MANIFESTS.every((rel) => json[rel])) {
   if (listing?.logo !== `./${LISTING_ICON}` || listing?.composerIcon !== `./${LISTING_ICON}`) {
     fail(`OpenAI listing must use ./${LISTING_ICON} for both icon fields`);
   }
+  if (json['.claude-plugin/plugin.json'].icon !== `./${LISTING_ICON}`) {
+    fail(`Claude listing must use ./${LISTING_ICON} for its icon`);
+  }
   if (!existsSync(join(ROOT, LISTING_ICON))) fail(`${LISTING_ICON} is missing`);
 
   for (const rel of MANIFESTS) {
@@ -132,8 +135,8 @@ for (const p of files) {
       fail(`${rel} must be a PNG`);
     } else {
       const width = png.readUInt32BE(16);
-      if (width !== png.readUInt32BE(20) || width < 48 || width > 4096 || png.length > 5 * 1024 * 1024) {
-        fail(`${rel} must be square, 48–4096 pixels wide, and at most 5 MiB`);
+      if (width !== png.readUInt32BE(20) || width < 512 || width > 2048 || png.length >= 2_000_000) {
+        fail(`${rel} must be square, 512–2048 pixels wide, and under 2 MB`);
       }
     }
     continue;
