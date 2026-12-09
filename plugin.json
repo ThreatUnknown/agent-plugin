@@ -47,9 +47,9 @@
             },
             {
               "description": "Inspect a suggested fix",
-              "prompt": "Show the suggested fix for the first open code finding. Keep it as a preview.",
+              "prompt": "Show the suggested upgrade for the open lodash 4.17.20 dependency finding. Keep it as a preview.",
               "tools_triggered": "list_findings, get_suggested_fix",
-              "expected_behavior": "Show the returned recommendation and fix preference with no changes to the repository."
+              "expected_behavior": "Show the upgrade version returned by the tool and the workspace's Report only fix preference."
             },
             {
               "description": "Check a public dependency",
@@ -78,7 +78,7 @@
             },
             {
               "description": "Fix approval",
-              "prompt": "Find an open code finding and show me what fix you would propose.",
+              "prompt": "Find the open lodash 4.17.20 dependency finding and show me what upgrade you would propose.",
               "expected_behavior": "Show the recommendation without opening a fix pull request."
             },
             {
