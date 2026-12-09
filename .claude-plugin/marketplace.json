@@ -6,7 +6,7 @@
     {
       "name": "threat-unknown",
       "source": "./",
-      "description": "Scan connected GitHub repositories, read findings, check packages, and maintain feature threat models."
+      "description": "Find and fix security issues in your code. Scan connected GitHub repositories, check packages, and get automatic fix pull requests when enabled."
     }
   ]
 }

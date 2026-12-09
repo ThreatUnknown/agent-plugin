@@ -1,6 +1,6 @@
 # Threat Unknown for your coding agent
 
-Scan a connected GitHub repository, read findings, check a package before adding it, and keep a feature's threat model up to date from your coding agent.
+Find and fix security issues in your code. Check your changes, scan connected GitHub repositories, and check packages before adding them. Enable automatic fix pull requests in your Threat Unknown workspace or review suggested fixes with your coding agent.
 
 Threat Unknown checks source code, infrastructure definitions, and dependencies. Your agent can ask Threat Unknown to fix a finding, or fix it itself from our suggested fix, and can follow and stop a penetration test. Starting a penetration test stays in the Threat Unknown portal. When Threat Unknown opens a fix pull request, a person reviews and merges it.
 
