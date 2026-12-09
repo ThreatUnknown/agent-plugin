@@ -1,6 +1,6 @@
 {
   "name": "threat-unknown",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Scan connected GitHub repositories, read and fix findings, check packages, follow penetration tests, and maintain feature threat models.",
   "mcpServers": {
     "threat-unknown": {

@@ -1,6 +1,6 @@
 {
   "name": "threat-unknown",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Scan connected GitHub repositories, read and fix findings, check packages, follow penetration tests, and maintain feature threat models.",
   "author": {
     "name": "Threat Unknown",
@@ -14,5 +14,11 @@
     "findings",
     "code-scanning",
     "threat-models"
-  ]
+  ],
+  "displayName": "Threat Unknown",
+  "icon": "./assets/threat-unknown.png",
+  "documentationUrl": "https://github.com/ThreatUnknown/agent-plugin#readme",
+  "supportUrl": "https://threatunknown.com/contact",
+  "privacyPolicyUrl": "https://threatunknown.com/privacy",
+  "termsOfServiceUrl": "https://threatunknown.com/terms"
 }
