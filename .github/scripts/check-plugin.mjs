@@ -12,6 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 // drifts from it is a plugin whose every sign-in fails.
 const PROD_SERVER = 'https://mcp.threatunknown.com/v1/mcp';
 const PUBLIC_HOSTS = new Set(['threatunknown.com', 'www.threatunknown.com', 'github.com', 'agent-plugins.org']);
+const PRODUCT_PRIVACY = 'https://portal.threatunknown.com/privacy';
 const INTERNAL_NEEDLES = ['mcp-dev', 'localhost', '127.0.0.1', 'ngrok', 'trycloudflare', 'portal-dev', 'tunnel'];
 // An instruction file a coding agent loads on its own from the folder it works in.
 const AUTOLOADED_INSTRUCTIONS = /^(CLAUDE|AGENTS|GEMINI)(\.local)?\.md$/i;
@@ -148,7 +149,7 @@ for (const p of files) {
   for (const url of text.match(/https?:\/\/[^\s"'`<>)]+/g) ?? []) {
     const { host } = new URL(url);
     const licenseCitation = rel === 'LICENSE' && host === 'www.apache.org';
-    if (url !== PROD_SERVER && !PUBLIC_HOSTS.has(host) && !licenseCitation) fail(`${rel} links to ${url}`);
+    if (url !== PROD_SERVER && url !== PRODUCT_PRIVACY && !PUBLIC_HOSTS.has(host) && !licenseCitation) fail(`${rel} links to ${url}`);
   }
 }
 const banned = new Set(['hooks', 'bin', 'scripts', 'commands', 'agents', 'monitors']);
