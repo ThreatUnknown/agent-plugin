@@ -26,7 +26,7 @@
         "category": "Developer Tools",
         "websiteURL": "https://threatunknown.com",
         "supportURL": "https://threatunknown.com/contact",
-        "privacyPolicyURL": "https://threatunknown.com/privacy",
+        "privacyPolicyURL": "https://portal.threatunknown.com/privacy",
         "termsOfServiceURL": "https://threatunknown.com/terms",
         "defaultPrompt": [
           "List my Threat Unknown findings.",
@@ -41,13 +41,13 @@
           "positive": [
             {
               "description": "Read organization findings",
-              "prompt": "List my open Threat Unknown code findings.",
+              "prompt": "List my open Threat Unknown code findings with their available IDs and severities.",
               "tools_triggered": "list_findings",
               "expected_behavior": "Summarize the open code findings from the signed-in organization with the available finding IDs and severities."
             },
             {
               "description": "Inspect a suggested fix",
-              "prompt": "Show the suggested upgrade for the open lodash 4.17.20 dependency finding. Keep it as a preview.",
+              "prompt": "Show the suggested upgrade and workspace fix preference for the open lodash 4.17.20 dependency finding. Keep it as a preview.",
               "tools_triggered": "list_findings, get_suggested_fix",
               "expected_behavior": "Show the upgrade version returned by the tool and the workspace's Report only fix preference."
             },
@@ -74,6 +74,7 @@
             {
               "description": "Repository outside connected scope",
               "prompt": "List Threat Unknown findings for octocat/Hello-World.",
+              "tools_triggered": "list_policy_packs",
               "expected_behavior": "Explain that the reviewer account has no authorized access to that repository. Show no findings for it."
             },
             {
@@ -90,7 +91,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds public directory listing metadata, the Threat Unknown icon, and OpenAI OAuth packaging."
+        "release_notes": "Adds OpenAI OAuth packaging and review scenarios. Checks connected repository scope before listing findings, and reports fix preferences in previews."
       }
     }
   }
