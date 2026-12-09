@@ -1,6 +1,6 @@
 # Threat Unknown for Claude
 
-Connect to your Threat Unknown workspace to review findings from connected GitHub repositories, preview suggested fixes, check npm package versions, and browse security policy packs.
+Find and fix security issues in your code. Check your changes, run scans on connected GitHub repositories, and check packages before adding them. Enable automatic fix pull requests in your Threat Unknown workspace or review suggested fixes with Claude. Follow penetration test runs started in the Threat Unknown portal.
 
 ## Get started
 

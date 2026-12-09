@@ -1,7 +1,7 @@
 {
   "name": "threat-unknown",
   "version": "0.4.1",
-  "description": "Scan connected GitHub repositories, read and fix findings, check packages, follow penetration tests, and maintain feature threat models.",
+  "description": "Find and fix security issues in your code. Check changes, scan GitHub repositories, and get automatic fix pull requests when enabled.",
   "author": {
     "name": "Threat Unknown",
     "url": "https://threatunknown.com"
