@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "Threat Unknown",
         "shortDescription": "Find and fix security issues",
-        "longDescription": "Find and fix security issues in your code. Give your coding agent security checks it can use as it builds. Check proposed changes and packages before committing, and run scans on connected GitHub repositories. Fix issues with Threat Unknown by previewing a fix, requesting a fix pull request, or enabling automatic fix pull requests. Your team reviews and merges fixes in GitHub. Start authorized penetration tests in the Threat Unknown portal and track runs and read reports from your coding agent.",
+        "longDescription": "Find and fix security issues in your code. Give your coding agent security checks it can use as it builds. Check proposed changes and packages before committing, and run scans on connected GitHub repositories. Preview a fix, ask Threat Unknown to open a fix pull request, or enable automatic fixes in your workspace. Your team reviews and merges fixes in GitHub. Start authorized penetration tests in the Threat Unknown portal and track runs and read reports from your coding agent.",
         "developerName": "Threat Unknown",
         "category": "Developer Tools",
         "websiteURL": "https://threatunknown.com",
