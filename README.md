@@ -4,7 +4,7 @@ Find and fix security issues in your code. Check proposed edits, scan connected 
 
 ## Connect
 
-Install Threat Unknown from the Claude directory and sign in to your Threat Unknown workspace through the connector. You need access to a connected repository to see its findings. If tools are missing, reconnect and start a new session. If a repository is missing, ask your workspace administrator to check its GitHub connection and your role.
+Sign in to your Threat Unknown workspace through the Claude connector. You need access to a connected repository to see its findings. If tools are missing, reconnect and start a new session. If a repository is missing, ask your workspace administrator to check its GitHub connection and your role.
 
 ## Try it
 
