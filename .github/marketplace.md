@@ -26,3 +26,13 @@ The ZIP includes the production MCP connection and shared skills. The build adds
 Before requesting review, sign in from a fresh installation of each client using a dedicated Threat Unknown account with a seeded organization and connected sample GitHub repository. Run the prompts in `plugin.json` against the sample data and capture the walkthrough. Verify the listing's support, privacy, and terms links are publicly accessible and cover the plugin.
 
 In OpenAI's Plugins dashboard, use the verified business identity, upload the ZIP, complete the domain challenge, and scan the connected tools. Enter the demo credentials, any fixture identifiers, and the walkthrough URL in the private review form. The demo account must work without a one-time code or a sign-in approval from our team.
+
+## Gemini CLI
+
+Keep the public repository topic `gemini-cli-extension` and the root manifest on main for [gallery discovery](https://geminicli.com/docs/extensions/releasing/). Gemini CLI 0.74.1 treats a single generic release attachment as the extension. An OpenAI-only ZIP breaks a default install. The workflow uploads the Gemini ZIP first, then the OpenAI ZIP. With both present Gemini CLI uses the tagged source archive. Keep the tag and manifest versions aligned. After publishing, test the README command in a clean profile and verify all skills and the hosted server.
+
+## Google Antigravity
+
+Keep the native manifest in `.antigravity-plugin/plugin.json` and the hosted MCP configuration in `mcp_config.json`. The short alias `tu` leaves room for tool names. The skills and logo are shared with the other clients.
+
+Run `agy plugin validate .` and `agy plugin install .` from a clean checkout. Check `agy plugin list` for ten skills and one MCP server. Only the [documented multi-client warnings](https://antigravity.google/docs/build-plugins/) for the shadowed root plugin.json and ignored .mcp.json and mcp.json are expected. Test sign-in and a read-only findings request before submitting the [partner form](https://forms.gle/2EX5RFYPoJe1UgxR9). Use the marketplace install command only once Google lists the plugin.

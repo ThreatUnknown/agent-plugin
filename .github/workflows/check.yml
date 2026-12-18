@@ -22,18 +22,30 @@ jobs:
           node-version: 22
       - run: node .github/scripts/build-openai-package.mjs "$RUNNER_TEMP/threat-unknown-openai.zip"
       - run: unzip -t "$RUNNER_TEMP/threat-unknown-openai.zip"
+      - name: Package and verify Gemini CLI
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/threat-unknown-gemini.zip"
+          git archive --format=zip -o "$archive" HEAD gemini-extension.json threat-unknown.md skills README.md LICENSE
+          unzip -t "$archive"
+          unzip -q "$archive" -d "$RUNNER_TEMP/gemini"
+          for file in gemini-extension.json threat-unknown.md skills/*/SKILL.md; do
+            cmp "$file" "$RUNNER_TEMP/gemini/$file"
+          done
       - run: node .github/scripts/test-claude.mjs
       - run: bash .github/scripts/test-release.sh
-      - name: Pass the tested ZIP to the release job
+      - name: Pass both tested ZIPs to the release job
         if: github.event_name == 'release' && github.repository == 'ThreatUnknown/agent-plugin'
         uses: actions/upload-artifact@v7
         with:
-          name: openai-package
-          path: ${{ runner.temp }}/threat-unknown-openai.zip
+          name: plugin-packages
+          path: |
+            ${{ runner.temp }}/threat-unknown-gemini.zip
+            ${{ runner.temp }}/threat-unknown-openai.zip
           if-no-files-found: error
           overwrite: true
 
-  attach-openai:
+  attach-packages:
     needs: check
     if: github.event_name == 'release' && github.repository == 'ThreatUnknown/agent-plugin'
     runs-on: ubuntu-latest
@@ -43,21 +55,25 @@ jobs:
       # No checkout or package scripts in the job with release write access.
       - uses: actions/download-artifact@v8
         with:
-          name: openai-package
-      - name: Attach the OpenAI ZIP to the published release
+          name: plugin-packages
+      - name: Attach Gemini first, then OpenAI
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.event.release.tag_name }}
         shell: bash
         run: |
-          asset=threat-unknown-openai.zip
+          # Gemini treats a single generic release asset as its extension.
+          # With both attached, it falls back to the tagged source tree.
           assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
-          if grep -Fxq "$asset" <<< "$assets"; then
-            echo "$asset is already attached to $TAG. Leaving it unchanged."
-            exit 0
-          fi
-          gh release upload "$TAG" "$asset"
+          for asset in threat-unknown-gemini.zip threat-unknown-openai.zip; do
+            test -s "$asset"
+            if grep -Fxq "$asset" <<< "$assets"; then
+              echo "$asset is already attached to $TAG. Leaving it unchanged."
+              continue
+            fi
+            gh release upload "$TAG" "$asset"
+          done
 
   publish-claude:
     needs: check

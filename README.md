@@ -112,6 +112,16 @@ Run this in a terminal. Then open Gemini and run `/mcp auth threat-unknown` to s
 gemini extensions install https://github.com/ThreatUnknown/agent-plugin
 ```
 
+### Google Antigravity
+
+From a local checkout of this repository, run the following in the folder containing this README.
+
+```sh
+agy plugin install .
+```
+
+Open `/plugin` in Antigravity CLI. Under **Installed**, expand **Threat Unknown** and choose **Sign in**. Approve the connection in your browser. Antigravity calls the Threat Unknown server `tu`.
+
 ### Other agents
 
 ```sh

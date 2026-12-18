@@ -1,6 +1,6 @@
 // Checks this plugin before it ships. Run: node .github/scripts/check-plugin.mjs
 //
-// Four manifests (Claude, Agent Plugins, Gemini CLI, the Claude marketplace) restate the same
+// The client manifests restate the same
 // name, version and server address, and nothing at runtime compares them. The plugin also
 // promises customers it is instruction-only: Markdown, JSON, and the listing icon. This script holds both. .git and .github are not part of what an agent loads.
 import { readFileSync, readdirSync, lstatSync, statSync, existsSync } from 'node:fs';
@@ -17,7 +17,7 @@ const INTERNAL_NEEDLES = ['mcp-dev', 'localhost', '127.0.0.1', 'ngrok', 'tryclou
 const AUTOLOADED_INSTRUCTIONS = /^(CLAUDE|AGENTS|GEMINI)(\.local)?\.md$/i;
 const NOT_SHIPPED = new Set(['.git', '.github']);
 const LISTING_ICON = 'assets/threat-unknown.png';
-const MANIFESTS = ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.mcp.json', 'plugin.json', 'mcp.json', 'gemini-extension.json'];
+const MANIFESTS = ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.mcp.json', 'plugin.json', 'mcp.json', 'gemini-extension.json', '.antigravity-plugin/plugin.json', 'mcp_config.json'];
 
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -45,11 +45,12 @@ if (MANIFESTS.every((rel) => json[rel])) {
   const marketplace = json['.claude-plugin/marketplace.json'];
   if (marketplace.plugins?.length !== 1) fail('marketplace.json must list exactly one plugin');
   const entry = marketplace.plugins?.[0] ?? {};
-  const names = [json['.claude-plugin/plugin.json'].name, entry.name, json['plugin.json'].name, json['gemini-extension.json'].name];
+  const agy = json['.antigravity-plugin/plugin.json'];
+  const names = [agy.name, json['.claude-plugin/plugin.json'].name, entry.name, json['plugin.json'].name, json['gemini-extension.json'].name];
   if (new Set(names).size !== 1) fail(`the plugin name differs between manifests: ${names.join(', ')}`);
   if (!/^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(names[0] ?? '')) fail(`plugin name breaks the Agent Plugins name rule: ${names[0]}`);
 
-  const versions = ['.claude-plugin/plugin.json', 'plugin.json', 'gemini-extension.json'].map((rel) => json[rel].version);
+  const versions = ['.claude-plugin/plugin.json', 'plugin.json', 'gemini-extension.json', '.antigravity-plugin/plugin.json'].map((rel) => json[rel].version);
   if (!/^\d+\.\d+\.\d+$/.test(versions[0] ?? '')) fail(`version is not x.y.z: ${versions[0]}`);
   if (new Set(versions).size !== 1) fail(`the version differs between manifests: ${versions.join(', ')}`);
   if (entry.version !== undefined) fail('marketplace.json must not carry a version: plugin.json wins over it');
@@ -76,6 +77,21 @@ if (MANIFESTS.every((rel) => json[rel])) {
     if (server.extensions !== undefined) fail(`${rel} declares vendor-only MCP settings`);
   }
   if (serverNames.size !== 1) fail('the server is named differently between manifests');
+
+  // Antigravity prefixes tool names with both plugin and server. Keep the alias short
+  // so longer tool names still fit the 64-character limit.
+  const agyServers = json['mcp_config.json'].mcpServers;
+  const agyServer = agyServers?.tu;
+  if (Object.keys(agyServers ?? {}).length !== 1 || agyServer?.serverUrl !== PROD_SERVER ||
+      Object.keys(agyServer ?? {}).length !== 1) fail('Antigravity must use only the hosted tu server');
+  if (agy.logo !== LISTING_ICON || agy.displayName !== 'Threat Unknown' ||
+      agy.author?.name !== 'Threat Unknown' || agy.description !== json['gemini-extension.json'].description) {
+    fail('Check the Antigravity listing, author, description and icon');
+  }
+  if (!Array.isArray(agy.suggestedPrompts) || agy.suggestedPrompts.length < 1 ||
+      agy.suggestedPrompts.length > 3 || agy.suggestedPrompts.some(p => typeof p !== 'string' || !p.trim())) {
+    fail('Antigravity needs one to three starter prompts');
+  }
 
   const contextFile = json['gemini-extension.json'].contextFileName;
   if (!contextFile || !existsSync(join(ROOT, contextFile))) fail(`gemini-extension.json context file is missing: ${contextFile}`);

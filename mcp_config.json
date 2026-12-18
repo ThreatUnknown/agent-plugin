@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tu": {
+      "serverUrl": "https://mcp.threatunknown.com/v1/mcp"
+    }
+  }
+}
