@@ -38,6 +38,7 @@ try {
   for (const [name, trigger] of Object.entries(triggers)) assert.match(skill(name).split('\n')[2], trigger);
   assert.match(skill('check-your-changes'), /permission to transfer/);
   assert.match(skill('check-your-changes'), /Recheck the revised contents with permission/);
+  assert.match(skill('before-you-merge'), /look up recent scans/);
   assert.match(skill('scan-a-repository'), /explain the cost and obtain approval/);
   assert.match(skill('fix-a-finding'), /Ask before calling/);
   assert.match(skill('threat-unknown-safety'), /Never merge pull requests/);
