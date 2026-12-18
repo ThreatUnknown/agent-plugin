@@ -1,6 +1,6 @@
 {
   "name": "threat-unknown",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Find and fix security issues in your code. Check changes, scan GitHub repositories, and get automatic fix pull requests when enabled.",
   "author": {
     "name": "Threat Unknown",
@@ -16,8 +16,9 @@
     "threat-models"
   ],
   "displayName": "Threat Unknown",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/ThreatUnknown/agent-plugin#readme",
   "supportUrl": "https://threatunknown.com/contact",
   "privacyPolicyUrl": "https://portal.threatunknown.com/privacy",
-  "icon": "./.claude-plugin/icon.png"
+  "termsOfServiceUrl": "https://threatunknown.com/terms"
 }

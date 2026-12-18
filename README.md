@@ -6,6 +6,10 @@ Find and fix security issues in your code. Check proposed edits, scan connected 
 
 Sign in to your Threat Unknown workspace through the Claude connector. You need access to a connected repository to see its findings. If tools are missing, reconnect and start a new session. If a repository is missing, ask your workspace administrator to check its GitHub connection and your role.
 
+## While you code
+
+Claude can suggest a check when you change code, add a dependency, prepare to ship or review a pull request. Approve the specific files before a check sends their full contents. For changes already on GitHub, choose a branch or commit scan. These skills provide guidance. Your repository’s required checks still enforce merge policy.
+
 ## Try it
 
 - “List my open code findings and group them by severity.”

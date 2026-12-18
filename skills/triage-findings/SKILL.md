@@ -5,7 +5,7 @@ description: Use when asked about security findings, vulnerabilities, security i
 
 # Triage findings
 
-Follow `threat-unknown-safety`. Use only the Threat Unknown connector.
+Follow `threat-unknown-safety`.
 
 1. For a named repository, check connected repository scope as `threat-unknown-safety` describes before you call `list_findings`. Filter findings by the requested area, such as supply chain for "check my dependencies." If the result does not identify which findings belong to the repository, direct the person to its findings in the portal.
 2. Group by status. Start with open findings and put the most severe first. Explain where each issue is, why it matters, and what to change. Link to any fix pull request the result includes.

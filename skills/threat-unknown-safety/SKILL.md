@@ -20,6 +20,10 @@ description: Use when a request involves the person's Threat Unknown findings, v
 - For a pre-merge review, follow `before-you-merge`. Never bypass or weaken the check.
 - Describe what the result actually says. Report a check that did not run as unchecked, and a proposed change as pending review.
 
+## Check as work progresses
+
+Anticipate security checks during implementation, before release and before a merge. Explain the relevant check at the point it matters, even when nobody asked about security. A coding milestone alone does not grant permission to share data or start a scan. Use a previously approved check only within its agreed scope. Respect a decline, avoid duplicate prompts for unchanged work and report what remains unchecked.
+
 ## Write a new rule
 
 1. Call `list_custom_rules` to see the rules the organization already has. If one already does what the person wants, go to step 5.

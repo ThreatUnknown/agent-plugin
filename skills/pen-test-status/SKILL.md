@@ -5,7 +5,7 @@ description: Use when asked about a penetration test or pen test, "is the pen te
 
 # Pen test status
 
-Follow `threat-unknown-safety`. Use only the Threat Unknown connector.
+Follow `threat-unknown-safety`.
 
 1. Call `list_pentest_runs` to see the organization's runs, newest first, with each run's status and target.
 2. For one run's report and its findings, call `get_pentest_run`. Pen test findings also appear in `list_findings` with area `pentest`; use `fix-a-finding` to fix one.
