@@ -1,6 +1,8 @@
 name: Check plugin
 
 on:
+  release:
+    types: [published]
   pull_request:
   push:
     branches: [main]
@@ -22,6 +24,40 @@ jobs:
       - run: unzip -t "$RUNNER_TEMP/threat-unknown-openai.zip"
       - run: node .github/scripts/test-claude.mjs
       - run: bash .github/scripts/test-release.sh
+      - name: Pass the tested ZIP to the release job
+        if: github.event_name == 'release' && github.repository == 'ThreatUnknown/agent-plugin'
+        uses: actions/upload-artifact@v7
+        with:
+          name: openai-package
+          path: ${{ runner.temp }}/threat-unknown-openai.zip
+          if-no-files-found: error
+          overwrite: true
+
+  attach-openai:
+    needs: check
+    if: github.event_name == 'release' && github.repository == 'ThreatUnknown/agent-plugin'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # No checkout or package scripts in the job with release write access.
+      - uses: actions/download-artifact@v8
+        with:
+          name: openai-package
+      - name: Attach the OpenAI ZIP to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          asset=threat-unknown-openai.zip
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          if grep -Fxq "$asset" <<< "$assets"; then
+            echo "$asset is already attached to $TAG. Leaving it unchanged."
+            exit 0
+          fi
+          gh release upload "$TAG" "$asset"
 
   publish-claude:
     needs: check
