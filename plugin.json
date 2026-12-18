@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "threat-unknown",
-  "version": "0.4.1",
-  "description": "Scan connected GitHub repositories, read and fix findings, check packages, follow penetration tests, and maintain feature threat models.",
+  "version": "0.4.2",
+  "description": "Find and fix security issues in your code. Check changes, scan GitHub repositories, and get automatic fix pull requests when enabled.",
   "author": {
     "name": "Threat Unknown",
     "url": "https://threatunknown.com"
@@ -20,13 +20,13 @@
     "com.openai": {
       "interface": {
         "displayName": "Threat Unknown",
-        "shortDescription": "Review code security findings",
-        "longDescription": "Review security findings from connected GitHub repositories, check npm packages, and look up feature threat models. Connect your Threat Unknown account to see data available to your organization and role. A fix pull request requires human review and merge.",
+        "shortDescription": "Find and fix security issues in your code",
+        "longDescription": "Check code changes and dependencies as you work, scan connected GitHub repositories, and preview fixes. Request a fix pull request from Threat Unknown when your workspace allows it. Review penetration test results and maintain threat models. Your role determines access.",
         "developerName": "Threat Unknown",
         "category": "Developer Tools",
         "websiteURL": "https://threatunknown.com",
         "supportURL": "https://threatunknown.com/contact",
-        "privacyPolicyURL": "https://threatunknown.com/privacy",
+        "privacyPolicyURL": "https://portal.threatunknown.com/privacy",
         "termsOfServiceURL": "https://threatunknown.com/terms",
         "defaultPrompt": [
           "List my Threat Unknown findings.",

@@ -1,6 +1,6 @@
 ---
 name: before-you-commit-push-or-deploy
-description: Use when about to git commit, git push, open a pull request, deploy or run a deploy script in a repository, even for a one-line change or work that is already committed.
+description: Use when preparing to commit, push, open a pull request, deploy or release code, including one-line changes and work already committed.
 ---
 
 # Before you commit, push or deploy
