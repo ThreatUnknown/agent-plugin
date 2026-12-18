@@ -11,7 +11,11 @@ Edit only `main` through pull requests. Keep the repository root usable for othe
 
 ## OpenAI
 
-Build the OpenAI submission ZIP with Node 22 and `zip`:
+Publish a GitHub release or prerelease from the commit with the matching manifest version. The Check plugin workflow builds and validates the tagged source, then attaches `threat-unknown-openai.zip` to that release. A retry leaves an existing release asset intact. Publishing a tag alone or saving a draft does not trigger the upload.
+
+Download the [latest stable OpenAI ZIP](https://github.com/ThreatUnknown/agent-plugin/releases/latest/download/threat-unknown-openai.zip) or choose the asset on a specific release. GitHub's automatic source archives lack the generated OAuth settings. Upload the OpenAI ZIP to the [existing public directory draft](https://platform.openai.com/plugins) for skills, listing or asset changes. Hosted tool changes use OpenAI's MCP scans after initial publication.
+
+To build the OpenAI submission ZIP locally, use Node 22 and `zip`.
 
 ```sh
 node .github/scripts/build-openai-package.mjs /tmp/threat-unknown-openai.zip
