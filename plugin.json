@@ -20,8 +20,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Threat Unknown",
-        "shortDescription": "Find and fix security issues in your code",
-        "longDescription": "Check code changes and dependencies as you work, scan connected GitHub repositories, and preview fixes. Request a fix pull request from Threat Unknown when your workspace allows it. Review penetration test results and maintain threat models. Your role determines access.",
+        "shortDescription": "Find and fix security issues",
+        "longDescription": "Find and fix security issues in your code. Check changes and dependencies as you work, scan connected GitHub repositories, and preview fixes. Request a fix pull request from Threat Unknown when your workspace allows it. Review penetration test results and maintain threat models. Your role determines access.",
         "developerName": "Threat Unknown",
         "category": "Developer Tools",
         "websiteURL": "https://threatunknown.com",
@@ -90,7 +90,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds public directory listing metadata, the Threat Unknown icon, and OpenAI OAuth packaging."
+        "release_notes": "Check changes and dependencies, scan connected GitHub repositories, and preview fixes before requesting a pull request."
       }
     }
   }

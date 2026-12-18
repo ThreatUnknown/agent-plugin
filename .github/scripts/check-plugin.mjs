@@ -82,6 +82,9 @@ if (MANIFESTS.every((rel) => json[rel])) {
   else if (AUTOLOADED_INSTRUCTIONS.test(contextFile)) fail(`gemini-extension.json context file has an auto-loaded name: ${contextFile}`);
 
   const listing = json['plugin.json'].extensions?.['com.openai']?.interface;
+  if (typeof listing?.shortDescription !== 'string' || !listing.shortDescription.trim() || listing.shortDescription.length > 30) {
+    fail('OpenAI subtitle must contain 1 to 30 characters');
+  }
   if (listing?.logo !== `./${LISTING_ICON}` || listing?.composerIcon !== `./${LISTING_ICON}`) {
     fail(`OpenAI listing must use ./${LISTING_ICON} for both icon fields`);
   }
