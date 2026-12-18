@@ -1,8 +1,10 @@
 # Threat Unknown for your coding agent
 
-Scan a connected GitHub repository, read findings, check a package before adding it, and keep a feature's threat model up to date from your coding agent.
+Find and fix security issues in your code. Check changes and dependencies as you work, scan connected GitHub repositories, and preview fixes.
 
 Threat Unknown checks source code, infrastructure definitions, and dependencies. Your agent can ask Threat Unknown to fix a finding, or fix it itself from our suggested fix, and can follow and stop a penetration test. Starting a penetration test stays in the Threat Unknown portal. When Threat Unknown opens a fix pull request, a person reviews and merges it.
+
+The Claude Directory edition uses the Threat Unknown connector. It flags security checks at coding milestones and asks before sharing full files, spending credits or making changes. It can suggest edits and request fix pull requests. Local file access, test runs, GitHub status checks and merges stay with you. The workflows below describe the repository edition for agents with local tools.
 
 ## Skills
 

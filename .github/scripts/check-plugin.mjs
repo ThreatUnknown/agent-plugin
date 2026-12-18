@@ -148,7 +148,7 @@ for (const p of files) {
   for (const url of text.match(/https?:\/\/[^\s"'`<>)]+/g) ?? []) {
     const { host } = new URL(url);
     const licenseCitation = rel === 'LICENSE' && host === 'www.apache.org';
-    if (url !== PROD_SERVER && !PUBLIC_HOSTS.has(host) && !licenseCitation) fail(`${rel} links to ${url}`);
+    if (url !== PROD_SERVER && url !== 'https://portal.threatunknown.com/privacy' && !PUBLIC_HOSTS.has(host) && !licenseCitation) fail(`${rel} links to ${url}`);
   }
 }
 const banned = new Set(['hooks', 'bin', 'scripts', 'commands', 'agents', 'monitors']);
