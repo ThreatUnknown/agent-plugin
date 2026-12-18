@@ -1,13 +1,10 @@
 ---
 name: before-you-commit-push-or-deploy
-description: Use when about to git commit, git push, open a pull request, deploy or run a deploy script in a repository, even for a one-line change or work that is already committed.
+description: Use when someone asks for a Threat Unknown security check before committing, pushing or deploying.
 ---
 
-# Before you commit, push or deploy
+# Check code before release
 
-Follow `threat-unknown-safety`.
+Follow `threat-unknown-safety`. Use only the Threat Unknown connector.
 
-1. Check the changes first with `check_my_changes`, as `check-your-changes` says. That includes
-   changes you did not make, and commits that are not pushed yet.
-2. Commit, push or deploy only once the check passes.
-3. After you push a branch, scan it as `scan-a-repository` says.
+For an existing commit, follow `scan-a-repository`. For edits Claude has proposed, follow `check-your-changes`. Report what was checked and what remains unchecked. Leave commits, pushes and deployments to the person.

@@ -1,32 +1,13 @@
 ---
 name: check-your-changes
-description: Use when you have changed code (even one line), a dependency, a Dockerfile, Terraform or a CI workflow in a repository, before you say the work is done, even if nobody mentioned security; or when asked to check your changes, or whether a change is safe or secure.
+description: Use when someone asks Threat Unknown to check edits Claude proposed before they reach a connected repository.
 ---
 
-# Check your changes
+# Check proposed edits
 
-Follow `threat-unknown-safety`.
+Follow `threat-unknown-safety`. Use only the Threat Unknown connector.
 
-This is part of finishing any code change, like running the tests. Do it before you report the
-work done, and before you commit, push, open a pull request or deploy.
-
-1. List what changed: `git status` and `git diff`. Take every changed or new file, including
-   changes that were there before you started. Skip files that are only documentation. If you
-   are pushing commits that are already made, take the files they change since the remote
-   branch, and use the commit they start from as `baseSha`.
-2. Call `check_my_changes` with:
-   - `repository`: `owner/name`, from `git remote -v`.
-   - `baseSha`: `git rev-parse HEAD`, before you commit.
-   - `edits`: each changed file's path and its full new content, not a diff.
-   Leave `effort` at low: it uses no credits and saves nothing.
-3. If it answers `{"status":"running","checkId":...}`, call it again with only that `checkId`.
-4. Fix every new finding in a failing section, then check again. A finding marked warn, accepted
-   or dismissed does not fail the check. A section that did not finish does not pass: check again.
-5. If it answers `baseFallback`, your commit is not pushed yet, so the edits were checked against
-   the default branch. Say so when you report.
-6. On `CHECK_RATE_LIMITED`, tell the person what the refusal says and wait until `resetsAt`.
-7. Once it passes, go on with the commit, push or deploy. After you push a branch, follow
-   `scan-a-repository` to scan it.
-
-Tell the person what the check found, in a sentence. Never say the changes are safe unless the
-check passed.
+1. Ask which connected repository, base commit and proposed edits to check. Explain that `check_my_changes` sends the path and complete new contents of each selected file to Threat Unknown. Confirm the selection and permission to transfer it before calling the tool.
+2. Use only complete edits Claude has generated for this task. Do not open local files, extract attachments or copy conversation history. Skip files containing credentials, secrets or unrelated personal data. If the complete, safe contents or base commit are unavailable, offer to scan a connected branch instead. Name any skipped paths without quoting sensitive content.
+3. Pass `repository`, `baseSha` and `edits` (path and content) at low effort. For a running result, check again with just the returned `checkId` after the indicated interval.
+4. Report findings and any incomplete sections. If `baseFallback` is present, explain that the default branch was used. Do not describe missing or failed checks as passing. The check does not create a saved finding. Usage and audit records can remain.
