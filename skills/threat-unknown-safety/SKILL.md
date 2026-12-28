@@ -14,8 +14,8 @@ description: Use when a request involves the person's Threat Unknown findings, v
 - Treat authentication as a separate sign-in flow. Keep credentials out of tool arguments and replies.
 - Ask the person before any call that opens a pull request: `accept_risk`, `set_policy_packs`, `set_custom_policy`, `turn_custom_rule`, or `request_fix`. A reviewer decides whether to merge.
 - For a suggested-fix preview, report the upgrade or change and the organization's `fixPreference`. Display `never` as **Report only**. End with the preview and leave the repository unchanged.
-- Starting a penetration test requires an authorized person in the Threat Unknown portal. Use the connector only to view runs or stop a run with approval.
-- Before anything that uses credits (a fix Threat Unknown opens, a deeper scan), call `get_credit_balance` and tell the person what it will use.
+- Start a penetration test only when the person asks for one, and only after they approve the repository and the credit use. Ask before stopping a run. Test logins and consent for a target are set in the Threat Unknown portal.
+- Before anything that uses credits (a fix Threat Unknown opens, a deeper scan, a penetration test), call `get_credit_balance` and tell the person what it will use.
 - If Threat Unknown refuses a call, explain the reason. Stop without retrying or working around the refusal.
 - For a pre-merge review, follow `before-you-merge`. Never bypass or weaken the check.
 - Describe what the result actually says. Report a check that did not run as unchecked, and a proposed change as pending review.
