@@ -16,4 +16,4 @@ Follow `threat-unknown-safety`.
 
 Use `list_policy_packs` to see which policies a repository runs and `recommend_policy_packs` when the person asks what fits their code. After the person chooses a change, use `set_policy_packs` to open a pull request and share it for review.
 
-The organization can also make a policy of its own: a name, Block or Warn, and rules picked from `customPolicyRules` in `list_policy_packs`. After the person chooses them, call `set_custom_policy` to open a pull request and share it for review. To change a policy, send it whole with its `id`. To delete one, send its `id` and `delete: true`. Name rules to the person by their names, not their IDs.
+The organization can also make a policy of its own: a name, Block or Warn, and rules picked from the list `list_policy_packs` returns when you pass `show: custom_policy_rules`. After the person chooses them, call `set_custom_policy` to open a pull request and share it for review. To change a policy, send it whole with its `id`. To delete one, send its `id` and `delete: true`. Name rules to the person by their names, not their IDs.

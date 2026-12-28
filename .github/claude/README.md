@@ -1,6 +1,6 @@
 # Threat Unknown for Claude
 
-Find and fix security issues in your code. Check proposed edits, scan connected GitHub repositories, check packages and preview fixes. Request a fix pull request when your workspace allows it. You can also review existing penetration tests. An authorized person starts tests in the Threat Unknown portal.
+Find and fix security issues in your code. Check proposed edits, scan connected GitHub repositories, check packages and preview fixes. Request a fix pull request when your workspace allows it. You can also start a penetration test on a copy of your app, which uses credits, and review its results.
 
 ## Connect
 
