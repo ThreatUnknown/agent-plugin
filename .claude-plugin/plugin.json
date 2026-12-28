@@ -1,6 +1,6 @@
 {
   "name": "threat-unknown",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Find and fix security issues in your code. Check changes, scan GitHub repositories, and get automatic fix pull requests when enabled.",
   "author": {
     "name": "Threat Unknown",

@@ -2,7 +2,7 @@
 
 Find and fix security issues in your code. Check changes and dependencies as you work, scan connected GitHub repositories, and preview fixes.
 
-Threat Unknown checks source code, infrastructure definitions, and dependencies. Your agent can ask Threat Unknown to fix a finding, or fix it itself from our suggested fix, and can follow and stop a penetration test. Starting a penetration test stays in the Threat Unknown portal. When Threat Unknown opens a fix pull request, a person reviews and merges it.
+Threat Unknown checks source code, infrastructure definitions, and dependencies. Your agent can ask Threat Unknown to fix a finding, or fix it itself from our suggested fix, and can start, follow and stop a penetration test. A penetration test uses credits and runs on a copy of your app, never your live site. When Threat Unknown opens a fix pull request, a person reviews and merges it.
 
 The Claude Directory edition uses the Threat Unknown connector. It flags security checks at coding milestones and asks before sharing full files, spending credits or making changes. It can suggest edits and request fix pull requests. Local file access, test runs, GitHub status checks and merges stay with you. The workflows below describe the repository edition for agents with local tools.
 
@@ -18,7 +18,7 @@ Your agent reads these when they apply:
 - `check-a-package`: check an npm package before you add, upgrade or start using it.
 - `triage-findings`: sort findings into real problems, accepted risks and gaps, and choose a repository's policies.
 - `fix-a-finding`: ask Threat Unknown to open a fix, or make the fix yourself from our suggested fix.
-- `pen-test-status`: follow a penetration test, read its report, or stop it.
+- `pen-test-status`: start a penetration test, follow it, read its report, or stop it.
 - `threat-model-a-feature`: write a feature's threat model and keep it current, and ask for a risk to be accepted through a pull request.
 
 ## Install
